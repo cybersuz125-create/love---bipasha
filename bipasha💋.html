@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bipasha ❤️</title>
+<style>
+body {
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:linear-gradient(135deg,#fbcfe8,#ffe4e6,#fecaca);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  animation: floatUp linear infinite;
+  opacity:0.9;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:0.9; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity:0; }
+}
+
+.card {
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  position:relative;
+  z-index:10;
+}
+
+.hide { display:none; }
+
+h1 { color:#e11d48; margin:10px 0; }
+h2 { color:#ef4444; margin:10px 0; }
+p { color:#444; line-height:1.4; }
+
+button {
+  padding:15px 30px;
+  border-radius:25px;
+  border:none;
+  font-size:18px;
+  font-weight:bold;
+  margin:10px;
+  cursor:pointer;
+}
+
+.claim { background:hotpink;color:white; }
+.yes { background:#10b981;color:white; }
+.no { background:white;border:3px solid #f43f5e;color:#f43f5e; }
+
+img {
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:15px auto;
+  display:block;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+/* CONFETTI BURST */
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index:1000;
+  animation: fall 3s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<!-- SLIDE 1 -->
+<div id="s1" class="card">
+  <h1>Bipasha, I love you ❤️</h1>
+  <p>Here a kiss for ya 😘</p>
+  <button class="claim" onclick="go(2)">Tap to claim</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div id="s2" class="card hide">
+  <img src="https://i.postimg.cc/Z5QzK4Hj/730d75ed729397068c7a89fa7476e305.gif
+">
+  <button class="claim" onclick="go(3)">Continue 💕</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div id="s3" class="card hide">
+  <img src="https://i.postimg.cc/9Mtn5ps3/061ae5d61ecc08daaeeed0c988ec5476.jpg">
+  <h1
+Bipasha, will you marry me? 💍</h1>
+  <div class="buttons">
+    <button class="yes" ontouchstart="confettiBoom();" onclick="go(4)">Yes ❤️</button>
+    <button class="no" ontouchstart="handleNoButton(this)">No 😢</button>
+  </div>
+</div>
+
+<!-- SLIDE 4: YES -->
+<div id="s4" class="card hide">
+  <h1>YAYYY! 🎉</h1>
+  <p>Thank you for being with me and listening my stupid yapping, Bipasha!</p>
+  <p><strong>I love you so much ❤️</strong></p>
+  <button class="claim" onclick="go(7)">Continue 💕</button>
+</div>
+
+<!-- SLIDE 5: NO FIRST TIME -->
+<div id="s5" class="card hide">
+  <img src="https://i.postimg.cc/3NZNvP6n/42611f2b7ab6f6944476063f22d0bf17.jpg">
+  <h2>What the hell?? 😿</h2>
+  <p>Plz think again, cuttie!</p>
+  <h1>Will you marry me?</h1>
+  <div class="buttons">
+    <button class="yes" ontouchstart="confettiBoom();" onclick="go(4)">Yes ❤️</button>
+    <button class="no" ontouchstart="handleNoButton(this)">No</button>
+  </div>
+</div>
+
+<!-- SLIDE 6: DEVELOPER RULES -->
+<div id="s6" class="card hide">
+  <h1>It's MY website! 😂</h1>
+  <p>My website my rule - you don't have any option</p>
+  <p><strong>I have become a developer!! 💻</strong></p>
+  <button class="claim" onclick="go(4)">Yes (forced) ❤️</button>
+</div>
+
+<!-- SLIDE 7: SPOTIFY -->
+<div id="s7" class="card hide">
+  <h1>Bipasha, you mean the world to me 🌍❤️</h1>
+  <button class="claim" onclick="playSong()">Play our song 🎵</button>
+  <iframe id="spotify" style="display:none;width:100%;height:352px;border-radius:15px;margin-top:20px;"
+    src="https://open.spotify.com/embed/track/4q3LobhgvkB4LeFJpCkz5v" frameborder="0"
+    allow="autoplay; encrypted-media;"></iframe>
+</div>
+
+<script>
+// FLOATING HEARTS BACKGROUND
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.className='floating-heart';
+  heart.innerHTML='💖';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(Math.random()*20+20)+'px';
+  // rainbow colors
+  const colors=['#ff4d6d','#ffb6c1','#ff69b4','#ff1493','#ff7f50','#ff4500','#ff8c00','#ffd700','#32cd32','#1e90ff','#9370db','#ff69b4'];
+  heart.style.color=colors[Math.floor(Math.random()*colors.length)];
+  heart.style.animationDuration=(Math.random()*4+4)+'s';
+  document.getElementById('hearts-container').appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,200);
+
+// SLIDES
+function go(n){
+  for(let i=1;i<=7;i++) document.getElementById('s'+i).classList.add('hide');
+  document.getElementById('s'+n).classList.remove('hide');
+}
+
+// CONFETTI BURST ON YES
+function confettiBoom(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.innerHTML='💖';
+    c.style.left=Math.random()*100+'vw';
+    c.style.fontSize=(Math.random()*20+20)+'px';
+    const colors=['#ff4d6d','#ffb6c1','#ff69b4','#ff1493','#ff7f50','#ff4500','#ff8c00','#ffd700','#32cd32','#1e90ff','#9370db','#ff69b4'];
+    c.style.color=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*2+2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// SPOTIFY
+function playSong(){
+  document.querySelector("#s7 button").style.display='none';
+  document.getElementById('spotify').style.display='block';
+}
+
+// NO BUTTON LOGIC
+let noRunCount=0;
+let noClickCount=0;
+
+function handleNoButton(btn){
+  if(noRunCount<4){
+    noRunCount++;
+    btn.style.position='absolute';
+    btn.style.left=Math.random()*70+'vw';
+    btn.style.top=Math.random()*60+'vh';
+  } else {
+    noClickCount++;
+    if(noClickCount===1) go(5);
+    else if(noClickCount===2) go(6);
+  }
+}
+</script>
+</body>
+</html>
